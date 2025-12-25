@@ -1,1548 +1,1528 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.0px Arial; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; background-color: #ffffff}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.0px Arial; color: #103cc0; -webkit-text-stroke: #103cc0; background-color: #ffffff}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.0px Arial; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; background-color: #ffffff; min-height: 11.0px}
-    span.s1 {font-kerning: none}
-    span.s2 {font-kerning: none; color: #1a1a1a; -webkit-text-stroke: 0px #1a1a1a}
-    span.s3 {text-decoration: underline ; font-kerning: none; color: #103cc0; -webkit-text-stroke: 0px #103cc0}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RandB - Premium Electronics Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #1a1a1a;
+            --accent-red: #e60000;
+            --light-red: #ff3333;
+            --text-light: #f5f5f5;
+            --text-gray: #cccccc;
+            --border-dark: #333333;
+        }
+
+        body {
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary-black);
+            padding: 20px 0;
+            border-bottom: 3px solid var(--accent-red);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--accent-red);
+            font-size: 2.2rem;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--accent-red);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--accent-red);
+            color: var(--primary-black);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-icon i {
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-red);
+            color: var(--primary-black);
+            font-size: 0.8rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: var(--primary-black);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--light-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 0, 0, 0.3);
+        }
+
+        /* Categories & Products */
+        .categories {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-red);
+            display: inline-block;
+        }
+
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .category-btn {
+            background-color: var(--secondary-black);
+            color: var(--text-light);
+            border: 2px solid var(--border-dark);
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--accent-red);
+            color: var(--primary-black);
+            border-color: var(--accent-red);
+        }
+
+        .category-section {
+            display: none;
+            margin-bottom: 60px;
+        }
+
+        .category-section.active {
+            display: block;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--secondary-black);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-dark);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(230, 0, 0, 0.2);
+            border-color: var(--accent-red);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: #2a2a2a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            height: 60px;
+        }
+
+        .product-description {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--accent-red);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            background-color: var(--accent-red);
+            color: var(--primary-black);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--light-red);
+        }
+
+        .rating {
+            color: #ffcc00;
+            font-size: 0.9rem;
+        }
+
+        .reviews {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .review {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            margin-bottom: 5px;
+            padding: 5px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 3px;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* Currency Display */
+        .currency-symbol {
+            font-size: 0.9em;
+            margin-right: 2px;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background-color: var(--secondary-black);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--accent-red);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--primary-black);
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        .cart-header h2 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-cart:hover {
+            color: var(--accent-red);
+        }
+
+        .cart-body {
+            padding: 20px;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            margin-right: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #2a2a2a;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-details .price {
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            background-color: var(--primary-black);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--accent-red);
+            color: var(--primary-black);
+        }
+
+        .quantity {
+            padding: 0 10px;
+            font-weight: 600;
+        }
+
+        .remove-item {
+            background-color: transparent;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .remove-item:hover {
+            color: var(--accent-red);
+        }
+
+        .cart-footer {
+            padding: 20px;
+            background-color: var(--primary-black);
+            border-top: 2px solid var(--accent-red);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .cart-total h3 {
+            font-size: 1.5rem;
+        }
+
+        .total-price {
+            font-size: 1.8rem;
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cart-actions .btn {
+            width: 48%;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--border-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-black);
+            border-color: var(--accent-red);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            color: var(--border-dark);
+            margin-bottom: 20px;
+        }
+
+        .empty-cart p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-red);
+            color: var(--primary-black);
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-black);
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            border-top: 3px solid var(--accent-red);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .footer-column p, .footer-column a {
+            color: var(--text-gray);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-red);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-black);
+            border-radius: 50%;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-red);
+            color: var(--primary-black);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-dark);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .logo {
+                margin-bottom: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cart-item-info {
+                margin-bottom: 15px;
+                width: 100%;
+            }
+            
+            .cart-item-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 80%;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .cart-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;title&gt;RandB - Premium Electronics Store&lt;/title&gt;</span></p>
-<p class="p2"><span class="s2">    &lt;link rel="stylesheet" href="<a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><span class="s3">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css</span></a>"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;style&gt;</span></p>
-<p class="p1"><span class="s1">        * {</span></p>
-<p class="p1"><span class="s1">            margin: 0;</span></p>
-<p class="p1"><span class="s1">            padding: 0;</span></p>
-<p class="p1"><span class="s1">            box-sizing: border-box;</span></p>
-<p class="p1"><span class="s1">            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        :root {</span></p>
-<p class="p1"><span class="s1">            --primary-black: #0a0a0a;</span></p>
-<p class="p1"><span class="s1">            --secondary-black: #1a1a1a;</span></p>
-<p class="p1"><span class="s1">            --accent-red: #e60000;</span></p>
-<p class="p1"><span class="s1">            --light-red: #ff3333;</span></p>
-<p class="p1"><span class="s1">            --text-light: #f5f5f5;</span></p>
-<p class="p1"><span class="s1">            --text-gray: #cccccc;</span></p>
-<p class="p1"><span class="s1">            --border-dark: #333333;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        body {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">            line-height: 1.6;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .container {</span></p>
-<p class="p1"><span class="s1">            max-width: 1200px;</span></p>
-<p class="p1"><span class="s1">            margin: 0 auto;</span></p>
-<p class="p1"><span class="s1">            padding: 0 20px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        /* Header */</span></p>
-<p class="p1"><span class="s1">        header {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--secondary-black);</span></p>
-<p class="p1"><span class="s1">            padding: 20px 0;</span></p>
-<p class="p1"><span class="s1">            border-bottom: 3px solid var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            position: sticky;</span></p>
-<p class="p1"><span class="s1">            top: 0;</span></p>
-<p class="p1"><span class="s1">            z-index: 100;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .header-content {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .logo {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .logo i {</span></p>
-<p class="p1"><span class="s1">            color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            font-size: 2.2rem;</span></p>
-<p class="p1"><span class="s1">            margin-right: 10px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .logo h1 {</span></p>
-<p class="p1"><span class="s1">            font-size: 2rem;</span></p>
-<p class="p1"><span class="s1">            font-weight: 700;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .logo span {</span></p>
-<p class="p1"><span class="s1">            color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        nav ul {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            list-style: none;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        nav ul li {</span></p>
-<p class="p1"><span class="s1">            margin-left: 30px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        nav ul li a {</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">            text-decoration: none;</span></p>
-<p class="p1"><span class="s1">            font-weight: 600;</span></p>
-<p class="p1"><span class="s1">            font-size: 1.1rem;</span></p>
-<p class="p1"><span class="s1">            padding: 8px 12px;</span></p>
-<p class="p1"><span class="s1">            border-radius: 4px;</span></p>
-<p class="p1"><span class="s1">            transition: all 0.3s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        nav ul li a:hover, nav ul li a.active {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-icon {</span></p>
-<p class="p1"><span class="s1">            position: relative;</span></p>
-<p class="p1"><span class="s1">            cursor: pointer;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-icon i {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.5rem;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-count {</span></p>
-<p class="p1"><span class="s1">            position: absolute;</span></p>
-<p class="p1"><span class="s1">            top: -8px;</span></p>
-<p class="p1"><span class="s1">            right: -8px;</span></p>
-<p class="p1"><span class="s1">            background-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            font-size: 0.8rem;</span></p>
-<p class="p1"><span class="s1">            width: 20px;</span></p>
-<p class="p1"><span class="s1">            height: 20px;</span></p>
-<p class="p1"><span class="s1">            border-radius: 50%;</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: center;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            font-weight: bold;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        /* Hero Section */</span></p>
-<p class="p1"><span class="s1">        .hero {</span></p>
-<p class="p2"><span class="s2">            background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.9)), url('<a href="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80%27"><span class="s3">https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80'</span></a>);</span></p>
-<p class="p1"><span class="s1">            background-size: cover;</span></p>
-<p class="p1"><span class="s1">            background-position: center;</span></p>
-<p class="p1"><span class="s1">            padding: 80px 0;</span></p>
-<p class="p1"><span class="s1">            text-align: center;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 40px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .hero h2 {</span></p>
-<p class="p1"><span class="s1">            font-size: 3rem;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 20px;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .hero p {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.3rem;</span></p>
-<p class="p1"><span class="s1">            max-width: 800px;</span></p>
-<p class="p1"><span class="s1">            margin: 0 auto 30px;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-gray);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .btn {</span></p>
-<p class="p1"><span class="s1">            display: inline-block;</span></p>
-<p class="p1"><span class="s1">            background-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            padding: 12px 30px;</span></p>
-<p class="p1"><span class="s1">            border-radius: 5px;</span></p>
-<p class="p1"><span class="s1">            text-decoration: none;</span></p>
-<p class="p1"><span class="s1">            font-weight: 700;</span></p>
-<p class="p1"><span class="s1">            font-size: 1.1rem;</span></p>
-<p class="p1"><span class="s1">            transition: all 0.3s ease;</span></p>
-<p class="p1"><span class="s1">            border: none;</span></p>
-<p class="p1"><span class="s1">            cursor: pointer;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .btn:hover {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--light-red);</span></p>
-<p class="p1"><span class="s1">            transform: translateY(-3px);</span></p>
-<p class="p1"><span class="s1">            box-shadow: 0 5px 15px rgba(230, 0, 0, 0.3);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        /* Categories &amp; Products */</span></p>
-<p class="p1"><span class="s1">        .categories {</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 60px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .section-title {</span></p>
-<p class="p1"><span class="s1">            font-size: 2.2rem;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 30px;</span></p>
-<p class="p1"><span class="s1">            padding-bottom: 15px;</span></p>
-<p class="p1"><span class="s1">            border-bottom: 2px solid var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            display: inline-block;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .category-nav {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: center;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 40px;</span></p>
-<p class="p1"><span class="s1">            flex-wrap: wrap;</span></p>
-<p class="p1"><span class="s1">            gap: 15px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .category-btn {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--secondary-black);</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">            border: 2px solid var(--border-dark);</span></p>
-<p class="p1"><span class="s1">            padding: 12px 25px;</span></p>
-<p class="p1"><span class="s1">            border-radius: 5px;</span></p>
-<p class="p1"><span class="s1">            cursor: pointer;</span></p>
-<p class="p1"><span class="s1">            font-weight: 600;</span></p>
-<p class="p1"><span class="s1">            font-size: 1.1rem;</span></p>
-<p class="p1"><span class="s1">            transition: all 0.3s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .category-btn:hover, .category-btn.active {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            border-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .category-section {</span></p>
-<p class="p1"><span class="s1">            display: none;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 60px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .category-section.active {</span></p>
-<p class="p1"><span class="s1">            display: block;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .products-grid {</span></p>
-<p class="p1"><span class="s1">            display: grid;</span></p>
-<p class="p1"><span class="s1">            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));</span></p>
-<p class="p1"><span class="s1">            gap: 30px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-card {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--secondary-black);</span></p>
-<p class="p1"><span class="s1">            border-radius: 8px;</span></p>
-<p class="p1"><span class="s1">            overflow: hidden;</span></p>
-<p class="p1"><span class="s1">            transition: all 0.3s ease;</span></p>
-<p class="p1"><span class="s1">            border: 1px solid var(--border-dark);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-card:hover {</span></p>
-<p class="p1"><span class="s1">            transform: translateY(-10px);</span></p>
-<p class="p1"><span class="s1">            box-shadow: 0 10px 20px rgba(230, 0, 0, 0.2);</span></p>
-<p class="p1"><span class="s1">            border-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-img {</span></p>
-<p class="p1"><span class="s1">            height: 200px;</span></p>
-<p class="p1"><span class="s1">            background-color: #2a2a2a;</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: center;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            overflow: hidden;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-img img {</span></p>
-<p class="p1"><span class="s1">            width: 100%;</span></p>
-<p class="p1"><span class="s1">            height: 100%;</span></p>
-<p class="p1"><span class="s1">            object-fit: cover;</span></p>
-<p class="p1"><span class="s1">            transition: transform 0.5s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-card:hover .product-img img {</span></p>
-<p class="p1"><span class="s1">            transform: scale(1.05);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-content {</span></p>
-<p class="p1"><span class="s1">            padding: 20px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-title {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.3rem;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 10px;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">            height: 60px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-description {</span></p>
-<p class="p1"><span class="s1">            color: var(--text-gray);</span></p>
-<p class="p1"><span class="s1">            font-size: 0.9rem;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 15px;</span></p>
-<p class="p1"><span class="s1">            min-height: 60px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-price {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.5rem;</span></p>
-<p class="p1"><span class="s1">            color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            font-weight: 700;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 15px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .product-footer {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 10px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .add-to-cart {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            border: none;</span></p>
-<p class="p1"><span class="s1">            padding: 10px 15px;</span></p>
-<p class="p1"><span class="s1">            border-radius: 5px;</span></p>
-<p class="p1"><span class="s1">            cursor: pointer;</span></p>
-<p class="p1"><span class="s1">            font-weight: 600;</span></p>
-<p class="p1"><span class="s1">            transition: all 0.3s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .add-to-cart:hover {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--light-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .rating {</span></p>
-<p class="p1"><span class="s1">            color: #ffcc00;</span></p>
-<p class="p1"><span class="s1">            font-size: 0.9rem;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .reviews {</span></p>
-<p class="p1"><span class="s1">            margin-top: 10px;</span></p>
-<p class="p1"><span class="s1">            padding-top: 10px;</span></p>
-<p class="p1"><span class="s1">            border-top: 1px solid var(--border-dark);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .review {</span></p>
-<p class="p1"><span class="s1">            font-size: 0.8rem;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-gray);</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 5px;</span></p>
-<p class="p1"><span class="s1">            padding: 5px;</span></p>
-<p class="p1"><span class="s1">            background-color: rgba(255,255,255,0.05);</span></p>
-<p class="p1"><span class="s1">            border-radius: 3px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .review-name {</span></p>
-<p class="p1"><span class="s1">            font-weight: 600;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        /* Currency Display */</span></p>
-<p class="p1"><span class="s1">        .currency-symbol {</span></p>
-<p class="p1"><span class="s1">            font-size: 0.9em;</span></p>
-<p class="p1"><span class="s1">            margin-right: 2px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        /* Cart Modal */</span></p>
-<p class="p1"><span class="s1">        .cart-modal {</span></p>
-<p class="p1"><span class="s1">            display: none;</span></p>
-<p class="p1"><span class="s1">            position: fixed;</span></p>
-<p class="p1"><span class="s1">            top: 0;</span></p>
-<p class="p1"><span class="s1">            left: 0;</span></p>
-<p class="p1"><span class="s1">            width: 100%;</span></p>
-<p class="p1"><span class="s1">            height: 100%;</span></p>
-<p class="p1"><span class="s1">            background-color: rgba(0, 0, 0, 0.8);</span></p>
-<p class="p1"><span class="s1">            z-index: 1000;</span></p>
-<p class="p1"><span class="s1">            justify-content: center;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-modal.active {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-content {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--secondary-black);</span></p>
-<p class="p1"><span class="s1">            width: 90%;</span></p>
-<p class="p1"><span class="s1">            max-width: 800px;</span></p>
-<p class="p1"><span class="s1">            max-height: 80vh;</span></p>
-<p class="p1"><span class="s1">            border-radius: 10px;</span></p>
-<p class="p1"><span class="s1">            overflow: hidden;</span></p>
-<p class="p1"><span class="s1">            border: 2px solid var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-header {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            padding: 20px;</span></p>
-<p class="p1"><span class="s1">            background-color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            border-bottom: 2px solid var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-header h2 {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.8rem;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .close-cart {</span></p>
-<p class="p1"><span class="s1">            background: none;</span></p>
-<p class="p1"><span class="s1">            border: none;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">            font-size: 1.5rem;</span></p>
-<p class="p1"><span class="s1">            cursor: pointer;</span></p>
-<p class="p1"><span class="s1">            transition: color 0.3s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .close-cart:hover {</span></p>
-<p class="p1"><span class="s1">            color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-body {</span></p>
-<p class="p1"><span class="s1">            padding: 20px;</span></p>
-<p class="p1"><span class="s1">            max-height: 50vh;</span></p>
-<p class="p1"><span class="s1">            overflow-y: auto;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-item {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            padding: 15px 0;</span></p>
-<p class="p1"><span class="s1">            border-bottom: 1px solid var(--border-dark);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-item:last-child {</span></p>
-<p class="p1"><span class="s1">            border-bottom: none;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-item-info {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            flex: 1;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-item-img {</span></p>
-<p class="p1"><span class="s1">            width: 80px;</span></p>
-<p class="p1"><span class="s1">            height: 80px;</span></p>
-<p class="p1"><span class="s1">            margin-right: 20px;</span></p>
-<p class="p1"><span class="s1">            border-radius: 5px;</span></p>
-<p class="p1"><span class="s1">            overflow: hidden;</span></p>
-<p class="p1"><span class="s1">            background-color: #2a2a2a;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-item-img img {</span></p>
-<p class="p1"><span class="s1">            width: 100%;</span></p>
-<p class="p1"><span class="s1">            height: 100%;</span></p>
-<p class="p1"><span class="s1">            object-fit: cover;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-item-details h4 {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.1rem;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 5px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-item-details .price {</span></p>
-<p class="p1"><span class="s1">            color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            font-weight: 600;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-item-controls {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            gap: 10px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .quantity-control {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            background-color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            border-radius: 5px;</span></p>
-<p class="p1"><span class="s1">            overflow: hidden;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .quantity-btn {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">            border: none;</span></p>
-<p class="p1"><span class="s1">            width: 30px;</span></p>
-<p class="p1"><span class="s1">            height: 30px;</span></p>
-<p class="p1"><span class="s1">            cursor: pointer;</span></p>
-<p class="p1"><span class="s1">            font-size: 1rem;</span></p>
-<p class="p1"><span class="s1">            transition: background-color 0.3s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .quantity-btn:hover {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .quantity {</span></p>
-<p class="p1"><span class="s1">            padding: 0 10px;</span></p>
-<p class="p1"><span class="s1">            font-weight: 600;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .remove-item {</span></p>
-<p class="p1"><span class="s1">            background-color: transparent;</span></p>
-<p class="p1"><span class="s1">            border: none;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-gray);</span></p>
-<p class="p1"><span class="s1">            cursor: pointer;</span></p>
-<p class="p1"><span class="s1">            font-size: 1.2rem;</span></p>
-<p class="p1"><span class="s1">            transition: color 0.3s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .remove-item:hover {</span></p>
-<p class="p1"><span class="s1">            color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-footer {</span></p>
-<p class="p1"><span class="s1">            padding: 20px;</span></p>
-<p class="p1"><span class="s1">            background-color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            border-top: 2px solid var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-total {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 20px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-total h3 {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.5rem;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .total-price {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.8rem;</span></p>
-<p class="p1"><span class="s1">            color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            font-weight: 700;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-actions {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .cart-actions .btn {</span></p>
-<p class="p1"><span class="s1">            width: 48%;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .btn-secondary {</span></p>
-<p class="p1"><span class="s1">            background-color: transparent;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">            border: 2px solid var(--border-dark);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .btn-secondary:hover {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--secondary-black);</span></p>
-<p class="p1"><span class="s1">            border-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .empty-cart {</span></p>
-<p class="p1"><span class="s1">            text-align: center;</span></p>
-<p class="p1"><span class="s1">            padding: 40px 20px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .empty-cart i {</span></p>
-<p class="p1"><span class="s1">            font-size: 3rem;</span></p>
-<p class="p1"><span class="s1">            color: var(--border-dark);</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 20px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .empty-cart p {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.2rem;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-gray);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        /* Toast Notification */</span></p>
-<p class="p1"><span class="s1">        .toast {</span></p>
-<p class="p1"><span class="s1">            position: fixed;</span></p>
-<p class="p1"><span class="s1">            bottom: 20px;</span></p>
-<p class="p1"><span class="s1">            right: 20px;</span></p>
-<p class="p1"><span class="s1">            background-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            padding: 15px 25px;</span></p>
-<p class="p1"><span class="s1">            border-radius: 5px;</span></p>
-<p class="p1"><span class="s1">            font-weight: 600;</span></p>
-<p class="p1"><span class="s1">            transform: translateY(100px);</span></p>
-<p class="p1"><span class="s1">            opacity: 0;</span></p>
-<p class="p1"><span class="s1">            transition: all 0.3s ease;</span></p>
-<p class="p1"><span class="s1">            z-index: 1001;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .toast.show {</span></p>
-<p class="p1"><span class="s1">            transform: translateY(0);</span></p>
-<p class="p1"><span class="s1">            opacity: 1;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        /* Footer */</span></p>
-<p class="p1"><span class="s1">        footer {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--secondary-black);</span></p>
-<p class="p1"><span class="s1">            padding: 50px 0 30px;</span></p>
-<p class="p1"><span class="s1">            margin-top: 60px;</span></p>
-<p class="p1"><span class="s1">            border-top: 3px solid var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .footer-content {</span></p>
-<p class="p1"><span class="s1">            display: grid;</span></p>
-<p class="p1"><span class="s1">            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</span></p>
-<p class="p1"><span class="s1">            gap: 40px;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 40px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .footer-column h3 {</span></p>
-<p class="p1"><span class="s1">            font-size: 1.5rem;</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 20px;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .footer-column p, .footer-column a {</span></p>
-<p class="p1"><span class="s1">            color: var(--text-gray);</span></p>
-<p class="p1"><span class="s1">            margin-bottom: 10px;</span></p>
-<p class="p1"><span class="s1">            display: block;</span></p>
-<p class="p1"><span class="s1">            text-decoration: none;</span></p>
-<p class="p1"><span class="s1">            transition: color 0.3s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .footer-column a:hover {</span></p>
-<p class="p1"><span class="s1">            color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .social-icons {</span></p>
-<p class="p1"><span class="s1">            display: flex;</span></p>
-<p class="p1"><span class="s1">            gap: 15px;</span></p>
-<p class="p1"><span class="s1">            margin-top: 20px;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .social-icons a {</span></p>
-<p class="p1"><span class="s1">            display: inline-flex;</span></p>
-<p class="p1"><span class="s1">            justify-content: center;</span></p>
-<p class="p1"><span class="s1">            align-items: center;</span></p>
-<p class="p1"><span class="s1">            width: 40px;</span></p>
-<p class="p1"><span class="s1">            height: 40px;</span></p>
-<p class="p1"><span class="s1">            background-color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">            border-radius: 50%;</span></p>
-<p class="p1"><span class="s1">            color: var(--text-light);</span></p>
-<p class="p1"><span class="s1">            font-size: 1.2rem;</span></p>
-<p class="p1"><span class="s1">            transition: all 0.3s ease;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .social-icons a:hover {</span></p>
-<p class="p1"><span class="s1">            background-color: var(--accent-red);</span></p>
-<p class="p1"><span class="s1">            color: var(--primary-black);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        .copyright {</span></p>
-<p class="p1"><span class="s1">            text-align: center;</span></p>
-<p class="p1"><span class="s1">            padding-top: 30px;</span></p>
-<p class="p1"><span class="s1">            border-top: 1px solid var(--border-dark);</span></p>
-<p class="p1"><span class="s1">            color: var(--text-gray);</span></p>
-<p class="p1"><span class="s1">            font-size: 0.9rem;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        /* Responsive */</span></p>
-<p class="p1"><span class="s1">        @media (max-width: 768px) {</span></p>
-<p class="p1"><span class="s1">            .header-content {</span></p>
-<p class="p1"><span class="s1">                flex-direction: column;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .logo {</span></p>
-<p class="p1"><span class="s1">                margin-bottom: 20px;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            nav ul {</span></p>
-<p class="p1"><span class="s1">                flex-wrap: wrap;</span></p>
-<p class="p1"><span class="s1">                justify-content: center;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            nav ul li {</span></p>
-<p class="p1"><span class="s1">                margin: 5px 10px;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .hero h2 {</span></p>
-<p class="p1"><span class="s1">                font-size: 2.2rem;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .hero p {</span></p>
-<p class="p1"><span class="s1">                font-size: 1.1rem;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .products-grid {</span></p>
-<p class="p1"><span class="s1">                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .cart-item {</span></p>
-<p class="p1"><span class="s1">                flex-direction: column;</span></p>
-<p class="p1"><span class="s1">                align-items: flex-start;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .cart-item-info {</span></p>
-<p class="p1"><span class="s1">                margin-bottom: 15px;</span></p>
-<p class="p1"><span class="s1">                width: 100%;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .cart-item-controls {</span></p>
-<p class="p1"><span class="s1">                width: 100%;</span></p>
-<p class="p1"><span class="s1">                justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        @media (max-width: 480px) {</span></p>
-<p class="p1"><span class="s1">            .products-grid {</span></p>
-<p class="p1"><span class="s1">                grid-template-columns: 1fr;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .category-nav {</span></p>
-<p class="p1"><span class="s1">                flex-direction: column;</span></p>
-<p class="p1"><span class="s1">                align-items: center;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .category-btn {</span></p>
-<p class="p1"><span class="s1">                width: 80%;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .cart-actions {</span></p>
-<p class="p1"><span class="s1">                flex-direction: column;</span></p>
-<p class="p1"><span class="s1">                gap: 10px;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            .cart-actions .btn {</span></p>
-<p class="p1"><span class="s1">                width: 100%;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p1"><span class="s1">    &lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;!-- Header --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;header&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="container header-content"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="logo"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;i class="fas fa-laptop-code"&gt;&lt;/i&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;h1&gt;&lt;span&gt;R&lt;/span&gt;and&lt;span&gt;B&lt;/span&gt;&lt;/h1&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;nav&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;ul&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;li&gt;&lt;a href="#" class="active" data-category="all"&gt;Home&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;li&gt;&lt;a href="#" data-category="phones"&gt;Phones&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;li&gt;&lt;a href="#" data-category="computers"&gt;Computers&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;li&gt;&lt;a href="#" data-category="tvs"&gt;TVs&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;li&gt;&lt;a href="#" data-category="consoles"&gt;Consoles&lt;/a&gt;&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;/ul&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/nav&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="cart-icon" id="cartIcon"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;i class="fas fa-shopping-cart"&gt;&lt;/i&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;div class="cart-count"&gt;0&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/header&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Hero Section --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;section class="hero"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="container"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;h2&gt;Premium Electronics at Competitive Prices&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;p&gt;Discover the latest tech products in phones, computers, TVs, and gaming consoles. All prices in Chinese Yuan (CNY) with genuine customer reviews.&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;a href="#products" class="btn"&gt;Shop Now&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Main Content --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;main class="container"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;!-- Category Navigation --&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="categories" id="products"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;h2 class="section-title"&gt;Our Products&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="category-nav"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;button class="category-btn active" data-category="all"&gt;All Products&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;button class="category-btn" data-category="phones"&gt;Phones&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;button class="category-btn" data-category="computers"&gt;Computers&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;button class="category-btn" data-category="tvs"&gt;TVs&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;button class="category-btn" data-category="consoles"&gt;Consoles&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        &lt;!-- Phones Category --&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;section id="phones" class="category-section active"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;h2 class="section-title"&gt;Smartphones&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="products-grid"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;!-- Product cards will be generated by JavaScript --&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/section&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        &lt;!-- Computers Category --&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;section id="computers" class="category-section"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;h2 class="section-title"&gt;Computers &amp; Laptops&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="products-grid"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;!-- Product cards will be generated by JavaScript --&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/section&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        &lt;!-- TVs Category --&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;section id="tvs" class="category-section"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;h2 class="section-title"&gt;Televisions&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="products-grid"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;!-- Product cards will be generated by JavaScript --&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/section&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        &lt;!-- Consoles Category --&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;section id="consoles" class="category-section"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;h2 class="section-title"&gt;Gaming Consoles&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="products-grid"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;!-- Product cards will be generated by JavaScript --&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/section&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/main&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Cart Modal --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="cart-modal" id="cartModal"&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="cart-content"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="cart-header"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;h2&gt;Your Shopping Cart&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;button class="close-cart" id="closeCart"&gt;&amp;times;&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="cart-body" id="cartBody"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;!-- Cart items will be added here dynamically --&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="cart-footer"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;div class="cart-total"&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;h3&gt;Total:&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;div class="total-price" id="totalPrice"&gt;¥0.00&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;div class="cart-actions"&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;button class="btn btn-secondary" id="continueShopping"&gt;Continue Shopping&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;button class="btn" id="checkoutBtn"&gt;Proceed to Checkout&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Toast Notification --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="toast" id="toast"&gt;&lt;/div&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;!-- Footer --&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;footer&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;div class="container"&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="footer-content"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;div class="footer-column"&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;h3&gt;RandB Electronics&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;p&gt;Your one-stop shop for all electronics needs. We offer the latest devices at competitive prices with reliable customer service. All prices in Chinese Yuan (CNY).&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;div class="social-icons"&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;a href="#"&gt;&lt;i class="fab fa-weixin"&gt;&lt;/i&gt;&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;a href="#"&gt;&lt;i class="fab fa-weibo"&gt;&lt;/i&gt;&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;a href="#"&gt;&lt;i class="fab fa-qq"&gt;&lt;/i&gt;&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;a href="#"&gt;&lt;i class="fab fa-tiktok"&gt;&lt;/i&gt;&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;div class="footer-column"&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;h3&gt;Categories&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;a href="#" data-category="phones"&gt;Smartphones&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;a href="#" data-category="computers"&gt;Computers &amp; Laptops&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;a href="#" data-category="tvs"&gt;Televisions&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;a href="#" data-category="consoles"&gt;Gaming Consoles&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;div class="footer-column"&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;h3&gt;Contact Us&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;p&gt;&lt;i class="fas fa-map-marker-alt"&gt;&lt;/i&gt; 123 Tech Street, Shanghai, China&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;p&gt;&lt;i class="fas fa-phone"&gt;&lt;/i&gt; +86 (21) 1234-5678&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;p&gt;&lt;i class="fas fa-envelope"&gt;&lt;/i&gt; <a href="mailto:info@randb-electronics.cn"><span class="s3">info@randb-electronics.cn</span></a>&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;div class="copyright"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;p&gt;&amp;copy; 2023 RandB Electronics. All rights reserved. All prices in CNY (Chinese Yuan).&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;/footer&gt;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    &lt;script&gt;</span></p>
-<p class="p1"><span class="s1">        // Product data with realistic CNY prices, descriptions, and customer reviews</span></p>
-<p class="p1"><span class="s1">        const products = {</span></p>
-<p class="p1"><span class="s1">            phones: [</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 1,</span></p>
-<p class="p1"><span class="s1">                    name: "iPhone 15 Pro",</span></p>
-<p class="p1"><span class="s1">                    description: "6.7-inch Super Retina XDR display with ProMotion, A17 Pro chip, 48MP main camera with 5x optical zoom, Titanium design with Ceramic Shield front.",</span></p>
-<p class="p1"><span class="s1">                    price: 8999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.8,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1695048133142-1a20484d2569?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1695048133142-1a20484d2569?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Zhang Wei", comment: "Excellent camera quality and battery life lasts all day!"},</span></p>
-<p class="p1"><span class="s1">                        {name: "Li Na", comment: "The titanium frame feels premium and the display is stunning."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 2,</span></p>
-<p class="p1"><span class="s1">                    name: "Huawei P60 Pro",</span></p>
-<p class="p1"><span class="s1">                    description: "6.67-inch LTPO OLED display, Kirin 9000 processor with 5G, Leica quad-camera system with 100x digital zoom, 66W wired and 50W wireless charging.",</span></p>
-<p class="p1"><span class="s1">                    price: 7999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.7,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Wang Fang", comment: "Leica camera is incredible, especially in low light conditions."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 3,</span></p>
-<p class="p1"><span class="s1">                    name: "Xiaomi 14 Pro",</span></p>
-<p class="p1"><span class="s1">                    description: "6.73-inch AMOLED LTPO display with 2K resolution, Snapdragon 8 Gen 3 processor, 200MP main camera, 120W HyperCharge and 50W wireless charging.",</span></p>
-<p class="p1"><span class="s1">                    price: 5999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.6,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 4,</span></p>
-<p class="p1"><span class="s1">                    name: "OnePlus 12",</span></p>
-<p class="p1"><span class="s1">                    description: "6.82-inch Fluid AMOLED with 120Hz refresh rate, Snapdragon 8 Gen 3, Hasselblad triple camera system, 100W SuperVOOC charging.",</span></p>
-<p class="p1"><span class="s1">                    price: 5299,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.5,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Chen Hao", comment: "Super fast charging and clean OxygenOS experience."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 5,</span></p>
-<p class="p1"><span class="s1">                    name: "Samsung Galaxy S24 Ultra",</span></p>
-<p class="p1"><span class="s1">                    description: "6.8-inch Dynamic AMOLED 2X with 1750 nits brightness, Snapdragon 8 Gen 3 for Galaxy, S Pen included, 200MP adaptive pixel sensor.",</span></p>
-<p class="p1"><span class="s1">                    price: 9599,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.4,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Kim Soo", comment: "S Pen is perfect for note-taking and creative work."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 6,</span></p>
-<p class="p1"><span class="s1">                    name: "OPPO Find X7",</span></p>
-<p class="p1"><span class="s1">                    description: "6.7-inch AMOLED with 120Hz, MediaTek Dimensity 9300, MariSilicon X imaging NPU, 80W SuperVOOC flash charge.",</span></p>
-<p class="p1"><span class="s1">                    price: 5499,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.3,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 26,</span></p>
-<p class="p1"><span class="s1">                    name: "Vivo X100 Pro",</span></p>
-<p class="p1"><span class="s1">                    description: "6.78-inch AMOLED display, MediaTek Dimensity 9300, ZEISS co-engineered camera system with 1-inch sensor, 100W fast charging.",</span></p>
-<p class="p1"><span class="s1">                    price: 5999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.5,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Liu Ming", comment: "ZEISS camera produces professional-grade photos."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                }</span></p>
-<p class="p1"><span class="s1">            ],</span></p>
-<p class="p1"><span class="s1">            computers: [</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 7,</span></p>
-<p class="p1"><span class="s1">                    name: "MacBook Pro 16-inch",</span></p>
-<p class="p1"><span class="s1">                    description: "Apple M3 Pro chip with 12-core CPU and 18-core GPU, 16.2-inch Liquid Retina XDR display, 36GB unified memory, 1TB SSD storage.",</span></p>
-<p class="p1"><span class="s1">                    price: 22499,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.9,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "David Chen", comment: "Performance is incredible for video editing and 3D rendering."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 8,</span></p>
-<p class="p1"><span class="s1">                    name: "Lenovo Yoga 9i",</span></p>
-<p class="p1"><span class="s1">                    description: "14-inch 4K OLED touchscreen, Intel Core i7-1360P, 16GB LPDDR5 RAM, 1TB PCIe SSD, 360° hinge with included digital pen.",</span></p>
-<p class="p1"><span class="s1">                    price: 12999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.7,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 9,</span></p>
-<p class="p1"><span class="s1">                    name: "Huawei MateBook X Pro",</span></p>
-<p class="p1"><span class="s1">                    description: "13.9-inch 3K FullView touch display, Intel Core i7-1260P, 16GB RAM, 1TB SSD, Ultra-slim metal body weighing just 1.26kg.",</span></p>
-<p class="p1"><span class="s1">                    price: 11999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.6,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Sarah Wang", comment: "The screen-to-body ratio is amazing and it's incredibly light."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 10,</span></p>
-<p class="p1"><span class="s1">                    name: "Xiaomi Book Pro 16",</span></p>
-<p class="p1"><span class="s1">                    description: "16-inch 4K OLED touchscreen, Intel Core i7-12700H, 16GB LPDDR5 RAM, 1TB PCIe 4.0 SSD, NVIDIA GeForce RTX 3050 Ti.",</span></p>
-<p class="p1"><span class="s1">                    price: 9999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.7,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 11,</span></p>
-<p class="p1"><span class="s1">                    name: "ASUS ROG Zephyrus G14",</span></p>
-<p class="p1"><span class="s1">                    description: "14-inch QHD 165Hz display, AMD Ryzen 9 7940HS, 16GB DDR5 RAM, 1TB SSD, NVIDIA GeForce RTX 4060, AniMe Matrix LED display on lid.",</span></p>
-<p class="p1"><span class="s1">                    price: 11599,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.8,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "GamerPro23", comment: "Perfect balance of performance and portability for gaming."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 12,</span></p>
-<p class="p1"><span class="s1">                    name: "Dell XPS 15",</span></p>
-<p class="p1"><span class="s1">                    description: "15.6-inch 3.5K OLED display, Intel Core i7-13700H, 16GB DDR5 RAM, 1TB SSD, NVIDIA GeForce RTX 4050, CNC machined aluminum chassis.",</span></p>
-<p class="p1"><span class="s1">                    price: 14999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.5,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 27,</span></p>
-<p class="p1"><span class="s1">                    name: "MSI Creator Z16",</span></p>
-<p class="p1"><span class="s1">                    description: "16-inch 4K+ touchscreen, Intel Core i9-13900H, 32GB DDR5 RAM, 2TB SSD, NVIDIA GeForce RTX 4070, optimized for creative professionals.",</span></p>
-<p class="p1"><span class="s1">                    price: 18999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.7,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Designer_Liu", comment: "Perfect for graphic design and 3D modeling work."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                }</span></p>
-<p class="p1"><span class="s1">            ],</span></p>
-<p class="p1"><span class="s1">            tvs: [</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 14,</span></p>
-<p class="p1"><span class="s1">                    name: "TCL 85\" QLED 4K TV",</span></p>
-<p class="p1"><span class="s1">                    description: "85-inch QLED 4K display with Quantum Dot technology, Dolby Vision IQ and Atmos, 144Hz VRR for gaming, Google TV with hands-free voice control.",</span></p>
-<p class="p1"><span class="s1">                    price: 15999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.8,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1570831739435-6601aa3fa4fb?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1570831739435-6601aa3fa4fb?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Family Home", comment: "Picture quality is stunning and the size is perfect for our living room."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 15,</span></p>
-<p class="p1"><span class="s1">                    name: "Hisense 75\" ULED TV",</span></p>
-<p class="p1"><span class="s1">                    description: "75-inch Mini-LED ULED 4K display with 2000 nits peak brightness, 144Hz refresh rate, Dolby Vision, IMAX Enhanced, and built-in subwoofer.",</span></p>
-<p class="p1"><span class="s1">                    price: 8999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.9,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1461151304267-38535e780c79?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1461151304267-38535e780c79?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 16,</span></p>
-<p class="p1"><span class="s1">                    name: "Xiaomi TV Master 65\"",</span></p>
-<p class="p1"><span class="s1">                    description: "65-inch OLED 4K display with 120Hz refresh rate, Dolby Vision, Google TV, 30W sound system with 8 speaker units, ultra-thin 4.6mm design.",</span></p>
-<p class="p1"><span class="s1">                    price: 12999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.9,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1509281373149-e957c6296406?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1509281373149-e957c6296406?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Movie Buff", comment: "OLED blacks are incredible and the sound quality surprised me."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 17,</span></p>
-<p class="p1"><span class="s1">                    name: "Samsung 75\" Neo QLED",</span></p>
-<p class="p1"><span class="s1">                    description: "75-inch Neo QLED 4K with Quantum Matrix Technology, Object Tracking Sound+, Gaming Hub with cloud gaming, SolarCell remote powered by light.",</span></p>
-<p class="p1"><span class="s1">                    price: 16999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.4,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 18,</span></p>
-<p class="p1"><span class="s1">                    name: "LG 65\" OLED C3",</span></p>
-<p class="p1"><span class="s1">                    description: "65-inch OLED evo 4K with α9 Gen6 AI processor, Dolby Vision and Atmos, NVIDIA G-SYNC and AMD FreeSync, webOS smart platform.",</span></p>
-<p class="p1"><span class="s1">                    price: 14999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.3,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "Gamer TV", comment: "Perfect for PS5 gaming with virtually no input lag."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 19,</span></p>
-<p class="p1"><span class="s1">                    name: "Sony 55\" Bravia XR",</span></p>
-<p class="p1"><span class="s1">                    description: "55-inch QD-OLED 4K with Cognitive Processor XR, Acoustic Surface Audio+, Netflix Adaptive Calibrated Mode, BRAVIA Cam for video calls.",</span></p>
-<p class="p1"><span class="s1">                    price: 18999,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.2,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1567690187548-f07b1d7bf5a9?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1567690187548-f07b1d7bf5a9?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                }</span></p>
-<p class="p1"><span class="s1">            ],</span></p>
-<p class="p1"><span class="s1">            consoles: [</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 20,</span></p>
-<p class="p1"><span class="s1">                    name: "PlayStation 5",</span></p>
-<p class="p1"><span class="s1">                    description: "Ultra-high speed SSD, Integrated I/O, Ray tracing, 4K gaming at 120fps, HDR technology, Tempest 3D AudioTech, Includes DualSense wireless controller.",</span></p>
-<p class="p1"><span class="s1">                    price: 3899,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.9,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "GamerFan", comment: "Fast loading times and DualSense haptics are revolutionary!"},</span></p>
-<p class="p1"><span class="s1">                        {name: "PlayStationFan", comment: "Exclusive games like Spider-Man 2 are worth the price alone."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 21,</span></p>
-<p class="p1"><span class="s1">                    name: "Xbox Series X",</span></p>
-<p class="p1"><span class="s1">                    description: "12 Teraflops of processing power, 1TB custom SSD, 4K gaming at 120fps, Dolby Vision and Atmos, Quick Resume for multiple games, Game Pass ready.",</span></p>
-<p class="p1"><span class="s1">                    price: 3899,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.8,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1605901309584-6e5c6c7d1aa5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1605901309584-6e5c6c7d1aa5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "XboxGamer", comment: "Game Pass is incredible value with hundreds of games."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 22,</span></p>
-<p class="p1"><span class="s1">                    name: "Nintendo Switch OLED",</span></p>
-<p class="p1"><span class="s1">                    description: "7-inch OLED screen with vibrant colors, 64GB internal storage, Enhanced audio, Wide adjustable stand, Nintendo Switch dock with wired LAN port.",</span></p>
-<p class="p1"><span class="s1">                    price: 2699,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.7,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 23,</span></p>
-<p class="p1"><span class="s1">                    name: "Steam Deck",</span></p>
-<p class="p1"><span class="s1">                    description: "7-inch touchscreen, Custom AMD APU, 16GB LPDDR5 RAM, 512GB NVMe SSD, Controls with trackpads and gyro, SteamOS 3.0 with Proton compatibility.",</span></p>
-<p class="p1"><span class="s1">                    price: 4699,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.6,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1638548724005-2f3c937c4f6f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1638548724005-2f3c937c4f6f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "PC Gamer", comment: "Plays my entire Steam library on the go - amazing!"}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 24,</span></p>
-<p class="p1"><span class="s1">                    name: "PlayStation 5 Digital Edition",</span></p>
-<p class="p1"><span class="s1">                    description: "Same powerful hardware as PS5 without disc drive, 825GB SSD, All-digital gaming library, Supports PS4 digital games, Includes DualSense controller.",</span></p>
-<p class="p1"><span class="s1">                    price: 3099,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.7,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1607853202273-797f1c22a38e?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: []</span></p>
-<p class="p1"><span class="s1">                },</span></p>
-<p class="p1"><span class="s1">                {</span></p>
-<p class="p1"><span class="s1">                    id: 25,</span></p>
-<p class="p1"><span class="s1">                    name: "Xbox Series S",</span></p>
-<p class="p1"><span class="s1">                    description: "Smallest Xbox ever, All-digital, 512GB SSD, 1440p gaming at 120fps, Quick Resume, Dolby Vision and Atmos, Game Pass ready, Carbon Black edition.",</span></p>
-<p class="p1"><span class="s1">                    price: 2399,</span></p>
-<p class="p1"><span class="s1">                    rating: 4.5,</span></p>
-<p class="p2"><span class="s2">                    image: "<a href="https://images.unsplash.com/photo-1621259182978-fbf83296f7d5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80"><span class="s3">https://images.unsplash.com/photo-1621259182978-fbf83296f7d5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80</span></a>",</span></p>
-<p class="p1"><span class="s1">                    reviews: [</span></p>
-<p class="p1"><span class="s1">                        {name: "BudgetGamer", comment: "Perfect for Game Pass and next-gen gaming at an affordable price."}</span></p>
-<p class="p1"><span class="s1">                    ]</span></p>
-<p class="p1"><span class="s1">                }</span></p>
-<p class="p1"><span class="s1">            ]</span></p>
-<p class="p1"><span class="s1">        };</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Shopping cart</span></p>
-<p class="p1"><span class="s1">        let cart = [];</span></p>
-<p class="p1"><span class="s1">        let cartCount = 0;</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // DOM elements</span></p>
-<p class="p1"><span class="s1">        const categorySections = document.querySelectorAll('.category-section');</span></p>
-<p class="p1"><span class="s1">        const categoryButtons = document.querySelectorAll('.category-btn');</span></p>
-<p class="p1"><span class="s1">        const navLinks = document.querySelectorAll('nav a');</span></p>
-<p class="p1"><span class="s1">        const cartCountElement = document.querySelector('.cart-count');</span></p>
-<p class="p1"><span class="s1">        const cartIcon = document.getElementById('cartIcon');</span></p>
-<p class="p1"><span class="s1">        const cartModal = document.getElementById('cartModal');</span></p>
-<p class="p1"><span class="s1">        const closeCart = document.getElementById('closeCart');</span></p>
-<p class="p1"><span class="s1">        const cartBody = document.getElementById('cartBody');</span></p>
-<p class="p1"><span class="s1">        const totalPriceElement = document.getElementById('totalPrice');</span></p>
-<p class="p1"><span class="s1">        const continueShoppingBtn = document.getElementById('continueShopping');</span></p>
-<p class="p1"><span class="s1">        const checkoutBtn = document.getElementById('checkoutBtn');</span></p>
-<p class="p1"><span class="s1">        const toast = document.getElementById('toast');</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Initialize the shop</span></p>
-<p class="p1"><span class="s1">        document.addEventListener('DOMContentLoaded', function() {</span></p>
-<p class="p1"><span class="s1">            // Load all products initially</span></p>
-<p class="p1"><span class="s1">            loadAllProducts();</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Set up category buttons</span></p>
-<p class="p1"><span class="s1">            categoryButtons.forEach(button =&gt; {</span></p>
-<p class="p1"><span class="s1">                button.addEventListener('click', function() {</span></p>
-<p class="p1"><span class="s1">                    const category = this.getAttribute('data-category');</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Update active button</span></p>
-<p class="p1"><span class="s1">                    categoryButtons.forEach(btn =&gt; btn.classList.remove('active'));</span></p>
-<p class="p1"><span class="s1">                    this.classList.add('active');</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Update active nav link</span></p>
-<p class="p1"><span class="s1">                    navLinks.forEach(link =&gt; {</span></p>
-<p class="p1"><span class="s1">                        if (link.getAttribute('data-category') === category) {</span></p>
-<p class="p1"><span class="s1">                            link.classList.add('active');</span></p>
-<p class="p1"><span class="s1">                        } else {</span></p>
-<p class="p1"><span class="s1">                            link.classList.remove('active');</span></p>
-<p class="p1"><span class="s1">                        }</span></p>
-<p class="p1"><span class="s1">                    });</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Show selected category</span></p>
-<p class="p1"><span class="s1">                    if (category === 'all') {</span></p>
-<p class="p1"><span class="s1">                        loadAllProducts();</span></p>
-<p class="p1"><span class="s1">                    } else {</span></p>
-<p class="p1"><span class="s1">                        showCategory(category);</span></p>
-<p class="p1"><span class="s1">                    }</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Set up nav links</span></p>
-<p class="p1"><span class="s1">            navLinks.forEach(link =&gt; {</span></p>
-<p class="p1"><span class="s1">                link.addEventListener('click', function(e) {</span></p>
-<p class="p1"><span class="s1">                    e.preventDefault();</span></p>
-<p class="p1"><span class="s1">                    const category = this.getAttribute('data-category');</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Update active nav link</span></p>
-<p class="p1"><span class="s1">                    navLinks.forEach(navLink =&gt; navLink.classList.remove('active'));</span></p>
-<p class="p1"><span class="s1">                    this.classList.add('active');</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Update active button</span></p>
-<p class="p1"><span class="s1">                    categoryButtons.forEach(btn =&gt; {</span></p>
-<p class="p1"><span class="s1">                        btn.classList.remove('active');</span></p>
-<p class="p1"><span class="s1">                        if (btn.getAttribute('data-category') === category) {</span></p>
-<p class="p1"><span class="s1">                            btn.classList.add('active');</span></p>
-<p class="p1"><span class="s1">                        }</span></p>
-<p class="p1"><span class="s1">                    });</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Show selected category</span></p>
-<p class="p1"><span class="s1">                    if (category === 'all') {</span></p>
-<p class="p1"><span class="s1">                        loadAllProducts();</span></p>
-<p class="p1"><span class="s1">                    } else {</span></p>
-<p class="p1"><span class="s1">                        showCategory(category);</span></p>
-<p class="p1"><span class="s1">                    }</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Scroll to products</span></p>
-<p class="p1"><span class="s1">                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Set up footer category links</span></p>
-<p class="p1"><span class="s1">            document.querySelectorAll('.footer-column a[data-category]').forEach(link =&gt; {</span></p>
-<p class="p1"><span class="s1">                link.addEventListener('click', function(e) {</span></p>
-<p class="p1"><span class="s1">                    e.preventDefault();</span></p>
-<p class="p1"><span class="s1">                    const category = this.getAttribute('data-category');</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Update active nav link</span></p>
-<p class="p1"><span class="s1">                    navLinks.forEach(navLink =&gt; navLink.classList.remove('active'));</span></p>
-<p class="p1"><span class="s1">                    document.querySelector(`nav a[data-category="${category}"]`).classList.add('active');</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Update active button</span></p>
-<p class="p1"><span class="s1">                    categoryButtons.forEach(btn =&gt; {</span></p>
-<p class="p1"><span class="s1">                        btn.classList.remove('active');</span></p>
-<p class="p1"><span class="s1">                        if (btn.getAttribute('data-category') === category) {</span></p>
-<p class="p1"><span class="s1">                            btn.classList.add('active');</span></p>
-<p class="p1"><span class="s1">                        }</span></p>
-<p class="p1"><span class="s1">                    });</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Show selected category</span></p>
-<p class="p1"><span class="s1">                    if (category === 'all') {</span></p>
-<p class="p1"><span class="s1">                        loadAllProducts();</span></p>
-<p class="p1"><span class="s1">                    } else {</span></p>
-<p class="p1"><span class="s1">                        showCategory(category);</span></p>
-<p class="p1"><span class="s1">                    }</span></p>
-<p class="p1"><span class="s1">                   </span></p>
-<p class="p1"><span class="s1">                    // Scroll to products</span></p>
-<p class="p1"><span class="s1">                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Cart functionality</span></p>
-<p class="p1"><span class="s1">            cartIcon.addEventListener('click', openCart);</span></p>
-<p class="p1"><span class="s1">            closeCart.addEventListener('click', closeCartModal);</span></p>
-<p class="p1"><span class="s1">            continueShoppingBtn.addEventListener('click', closeCartModal);</span></p>
-<p class="p1"><span class="s1">            checkoutBtn.addEventListener('click', checkout);</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Close cart when clicking outside</span></p>
-<p class="p1"><span class="s1">            cartModal.addEventListener('click', function(e) {</span></p>
-<p class="p1"><span class="s1">                if (e.target === cartModal) {</span></p>
-<p class="p1"><span class="s1">                    closeCartModal();</span></p>
-<p class="p1"><span class="s1">                }</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Initialize cart</span></p>
-<p class="p1"><span class="s1">            updateCartCount();</span></p>
-<p class="p1"><span class="s1">        });</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to load all products</span></p>
-<p class="p1"><span class="s1">        function loadAllProducts() {</span></p>
-<p class="p1"><span class="s1">            // Hide all category sections except phones (default)</span></p>
-<p class="p1"><span class="s1">            categorySections.forEach(section =&gt; {</span></p>
-<p class="p1"><span class="s1">                if (<a href="http://section.id/"><span class="s3">section.id</span></a> !== 'phones') {</span></p>
-<p class="p1"><span class="s1">                    section.classList.remove('active');</span></p>
-<p class="p1"><span class="s1">                }</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Show all products in each category</span></p>
-<p class="p1"><span class="s1">            for (const category in products) {</span></p>
-<p class="p1"><span class="s1">                const section = document.getElementById(category);</span></p>
-<p class="p1"><span class="s1">                const grid = section.querySelector('.products-grid');</span></p>
-<p class="p1"><span class="s1">                grid.innerHTML = '';</span></p>
-<p class="p1"><span class="s1">               </span></p>
-<p class="p1"><span class="s1">                products[category].forEach(product =&gt; {</span></p>
-<p class="p1"><span class="s1">                    grid.appendChild(createProductCard(product));</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to show a specific category</span></p>
-<p class="p1"><span class="s1">        function showCategory(category) {</span></p>
-<p class="p1"><span class="s1">            // Hide all category sections</span></p>
-<p class="p1"><span class="s1">            categorySections.forEach(section =&gt; {</span></p>
-<p class="p1"><span class="s1">                section.classList.remove('active');</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Show the selected category</span></p>
-<p class="p1"><span class="s1">            const selectedSection = document.getElementById(category);</span></p>
-<p class="p1"><span class="s1">            const grid = selectedSection.querySelector('.products-grid');</span></p>
-<p class="p1"><span class="s1">            grid.innerHTML = '';</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Add products to the grid</span></p>
-<p class="p1"><span class="s1">            products[category].forEach(product =&gt; {</span></p>
-<p class="p1"><span class="s1">                grid.appendChild(createProductCard(product));</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            selectedSection.classList.add('active');</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to create a product card</span></p>
-<p class="p1"><span class="s1">        function createProductCard(product) {</span></p>
-<p class="p1"><span class="s1">            const card = document.createElement('div');</span></p>
-<p class="p1"><span class="s1">            card.className = 'product-card';</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Generate star rating HTML</span></p>
-<p class="p1"><span class="s1">            let stars = '';</span></p>
-<p class="p1"><span class="s1">            for (let i = 1; i &lt;= 5; i++) {</span></p>
-<p class="p1"><span class="s1">                if (i &lt;= Math.floor(product.rating)) {</span></p>
-<p class="p1"><span class="s1">                    stars += '&lt;i class="fas fa-star"&gt;&lt;/i&gt;';</span></p>
-<p class="p1"><span class="s1">                } else if (i === Math.ceil(product.rating) &amp;&amp; !Number.isInteger(product.rating)) {</span></p>
-<p class="p1"><span class="s1">                    stars += '&lt;i class="fas fa-star-half-alt"&gt;&lt;/i&gt;';</span></p>
-<p class="p1"><span class="s1">                } else {</span></p>
-<p class="p1"><span class="s1">                    stars += '&lt;i class="far fa-star"&gt;&lt;/i&gt;';</span></p>
-<p class="p1"><span class="s1">                }</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Generate reviews HTML</span></p>
-<p class="p1"><span class="s1">            let reviewsHTML = '';</span></p>
-<p class="p1"><span class="s1">            if (product.reviews &amp;&amp; product.reviews.length &gt; 0) {</span></p>
-<p class="p1"><span class="s1">                reviewsHTML = '&lt;div class="reviews"&gt;';</span></p>
-<p class="p1"><span class="s1">                product.reviews.forEach(review =&gt; {</span></p>
-<p class="p1"><span class="s1">                    reviewsHTML += `&lt;div class="review"&gt;&lt;span class="review-name"&gt;${<a href="http://review.name/"><span class="s3">review.name</span></a>}:&lt;/span&gt; ${review.comment}&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">                reviewsHTML += '&lt;/div&gt;';</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            card.innerHTML = `</span></p>
-<p class="p1"><span class="s1">                &lt;div class="product-img"&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;img src="${product.image}" alt="${<a href="http://product.name/"><span class="s3">product.name</span></a>}"&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                &lt;div class="product-content"&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;h3 class="product-title"&gt;${<a href="http://product.name/"><span class="s3">product.name</span></a>}&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;p class="product-description"&gt;${product.description}&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;div class="product-price"&gt;¥${product.price.toLocaleString()}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;div class="product-footer"&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;div class="rating"&gt;${stars} &lt;span&gt;${product.rating}&lt;/span&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;button class="add-to-cart" data-id="${<a href="http://product.id/"><span class="s3">product.id</span></a>}"&gt;Add to Cart&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                    ${reviewsHTML}</span></p>
-<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">            `;</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Add event listener to the add to cart button</span></p>
-<p class="p1"><span class="s1">            const addToCartBtn = card.querySelector('.add-to-cart');</span></p>
-<p class="p1"><span class="s1">            addToCartBtn.addEventListener('click', function() {</span></p>
-<p class="p1"><span class="s1">                addToCart(product);</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            return card;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to add a product to the cart</span></p>
-<p class="p1"><span class="s1">        function addToCart(product) {</span></p>
-<p class="p1"><span class="s1">            // Check if product is already in cart</span></p>
-<p class="p1"><span class="s1">            const existingItem = cart.find(item =&gt; <a href="http://item.id/"><span class="s3">item.id</span></a> === <a href="http://product.id/"><span class="s3">product.id</span></a>);</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            if (existingItem) {</span></p>
-<p class="p1"><span class="s1">                existingItem.quantity += 1;</span></p>
-<p class="p1"><span class="s1">            } else {</span></p>
-<p class="p1"><span class="s1">                cart.push({</span></p>
-<p class="p1"><span class="s1">                    ...product,</span></p>
-<p class="p1"><span class="s1">                    quantity: 1</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            cartCount++;</span></p>
-<p class="p1"><span class="s1">            updateCartCount();</span></p>
-<p class="p1"><span class="s1">            updateCartModal();</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Show toast notification</span></p>
-<p class="p1"><span class="s1">            showToast(`${<a href="http://product.name/"><span class="s3">product.name</span></a>} added to cart!`);</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Show visual feedback on button</span></p>
-<p class="p1"><span class="s1">            const button = document.querySelector(`.add-to-cart[data-id="${<a href="http://product.id/"><span class="s3">product.id</span></a>}"]`);</span></p>
-<p class="p1"><span class="s1">            const originalText = button.textContent;</span></p>
-<p class="p1"><span class="s1">            button.textContent = 'Added!';</span></p>
-<p class="p1"><span class="s1">            button.classList.add('added');</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            setTimeout(() =&gt; {</span></p>
-<p class="p1"><span class="s1">                button.textContent = originalText;</span></p>
-<p class="p1"><span class="s1">                button.classList.remove('added');</span></p>
-<p class="p1"><span class="s1">            }, 1500);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to update cart count display</span></p>
-<p class="p1"><span class="s1">        function updateCartCount() {</span></p>
-<p class="p1"><span class="s1">            cartCountElement.textContent = cartCount;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to open cart modal</span></p>
-<p class="p1"><span class="s1">        function openCart() {</span></p>
-<p class="p1"><span class="s1">            updateCartModal();</span></p>
-<p class="p1"><span class="s1">            cartModal.classList.add('active');</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to close cart modal</span></p>
-<p class="p1"><span class="s1">        function closeCartModal() {</span></p>
-<p class="p1"><span class="s1">            cartModal.classList.remove('active');</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to update cart modal content</span></p>
-<p class="p1"><span class="s1">        function updateCartModal() {</span></p>
-<p class="p1"><span class="s1">            cartBody.innerHTML = '';</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            if (cart.length === 0) {</span></p>
-<p class="p1"><span class="s1">                cartBody.innerHTML = `</span></p>
-<p class="p1"><span class="s1">                    &lt;div class="empty-cart"&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;i class="fas fa-shopping-cart"&gt;&lt;/i&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;p&gt;Your cart is empty&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                `;</span></p>
-<p class="p1"><span class="s1">                totalPriceElement.textContent = '¥0.00';</span></p>
-<p class="p1"><span class="s1">                return;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            let total = 0;</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            cart.forEach(item =&gt; {</span></p>
-<p class="p1"><span class="s1">                const itemTotal = item.price * item.quantity;</span></p>
-<p class="p1"><span class="s1">                total += itemTotal;</span></p>
-<p class="p1"><span class="s1">               </span></p>
-<p class="p1"><span class="s1">                const cartItem = document.createElement('div');</span></p>
-<p class="p1"><span class="s1">                cartItem.className = 'cart-item';</span></p>
-<p class="p1"><span class="s1">                cartItem.innerHTML = `</span></p>
-<p class="p1"><span class="s1">                    &lt;div class="cart-item-info"&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;div class="cart-item-img"&gt;</span></p>
-<p class="p1"><span class="s1">                            &lt;img src="${item.image}" alt="${<a href="http://item.name/"><span class="s3">item.name</span></a>}"&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;div class="cart-item-details"&gt;</span></p>
-<p class="p1"><span class="s1">                            &lt;h4&gt;${<a href="http://item.name/"><span class="s3">item.name</span></a>}&lt;/h4&gt;</span></p>
-<p class="p1"><span class="s1">                            &lt;div class="price"&gt;¥${item.price.toLocaleString()} × ${item.quantity}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;div class="cart-item-controls"&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;div class="quantity-control"&gt;</span></p>
-<p class="p1"><span class="s1">                            &lt;button class="quantity-btn decrease" data-id="${<a href="http://item.id/"><span class="s3">item.id</span></a>}"&gt;-&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                            &lt;span class="quantity"&gt;${item.quantity}&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">                            &lt;button class="quantity-btn increase" data-id="${<a href="http://item.id/"><span class="s3">item.id</span></a>}"&gt;+&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;button class="remove-item" data-id="${<a href="http://item.id/"><span class="s3">item.id</span></a>}"&gt;</span></p>
-<p class="p1"><span class="s1">                            &lt;i class="fas fa-trash"&gt;&lt;/i&gt;</span></p>
-<p class="p1"><span class="s1">                        &lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">                    &lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">                `;</span></p>
-<p class="p1"><span class="s1">               </span></p>
-<p class="p1"><span class="s1">                cartBody.appendChild(cartItem);</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Add event listeners to cart controls</span></p>
-<p class="p1"><span class="s1">            document.querySelectorAll('.decrease').forEach(btn =&gt; {</span></p>
-<p class="p1"><span class="s1">                btn.addEventListener('click', function() {</span></p>
-<p class="p1"><span class="s1">                    const id = parseInt(this.getAttribute('data-id'));</span></p>
-<p class="p1"><span class="s1">                    updateCartItemQuantity(id, -1);</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            document.querySelectorAll('.increase').forEach(btn =&gt; {</span></p>
-<p class="p1"><span class="s1">                btn.addEventListener('click', function() {</span></p>
-<p class="p1"><span class="s1">                    const id = parseInt(this.getAttribute('data-id'));</span></p>
-<p class="p1"><span class="s1">                    updateCartItemQuantity(id, 1);</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            document.querySelectorAll('.remove-item').forEach(btn =&gt; {</span></p>
-<p class="p1"><span class="s1">                btn.addEventListener('click', function() {</span></p>
-<p class="p1"><span class="s1">                    const id = parseInt(this.getAttribute('data-id'));</span></p>
-<p class="p1"><span class="s1">                    removeCartItem(id);</span></p>
-<p class="p1"><span class="s1">                });</span></p>
-<p class="p1"><span class="s1">            });</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            totalPriceElement.textContent = `¥${total.toLocaleString()}`;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to update cart item quantity</span></p>
-<p class="p1"><span class="s1">        function updateCartItemQuantity(id, change) {</span></p>
-<p class="p1"><span class="s1">            const itemIndex = cart.findIndex(item =&gt; <a href="http://item.id/"><span class="s3">item.id</span></a> === id);</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            if (itemIndex !== -1) {</span></p>
-<p class="p1"><span class="s1">                cart[itemIndex].quantity += change;</span></p>
-<p class="p1"><span class="s1">               </span></p>
-<p class="p1"><span class="s1">                if (cart[itemIndex].quantity &lt;= 0) {</span></p>
-<p class="p1"><span class="s1">                    cart.splice(itemIndex, 1);</span></p>
-<p class="p1"><span class="s1">                }</span></p>
-<p class="p1"><span class="s1">               </span></p>
-<p class="p1"><span class="s1">                // Recalculate cart count</span></p>
-<p class="p1"><span class="s1">                cartCount = cart.reduce((total, item) =&gt; total + item.quantity, 0);</span></p>
-<p class="p1"><span class="s1">               </span></p>
-<p class="p1"><span class="s1">                updateCartCount();</span></p>
-<p class="p1"><span class="s1">                updateCartModal();</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to remove item from cart</span></p>
-<p class="p1"><span class="s1">        function removeCartItem(id) {</span></p>
-<p class="p1"><span class="s1">            const itemIndex = cart.findIndex(item =&gt; <a href="http://item.id/"><span class="s3">item.id</span></a> === id);</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            if (itemIndex !== -1) {</span></p>
-<p class="p1"><span class="s1">                cartCount -= cart[itemIndex].quantity;</span></p>
-<p class="p1"><span class="s1">                cart.splice(itemIndex, 1);</span></p>
-<p class="p1"><span class="s1">               </span></p>
-<p class="p1"><span class="s1">                updateCartCount();</span></p>
-<p class="p1"><span class="s1">                updateCartModal();</span></p>
-<p class="p1"><span class="s1">                showToast('Item removed from cart');</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to handle checkout</span></p>
-<p class="p1"><span class="s1">        function checkout() {</span></p>
-<p class="p1"><span class="s1">            if (cart.length === 0) {</span></p>
-<p class="p1"><span class="s1">                showToast('Your cart is empty!');</span></p>
-<p class="p1"><span class="s1">                return;</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            const total = cart.reduce((sum, item) =&gt; sum + (item.price * item.quantity), 0);</span></p>
-<p class="p1"><span class="s1">            showToast(`Order placed! Total: ¥${total.toLocaleString()}`);</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            // Clear cart</span></p>
-<p class="p1"><span class="s1">            cart = [];</span></p>
-<p class="p1"><span class="s1">            cartCount = 0;</span></p>
-<p class="p1"><span class="s1">            updateCartCount();</span></p>
-<p class="p1"><span class="s1">            updateCartModal();</span></p>
-<p class="p1"><span class="s1">            closeCartModal();</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p3"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        // Function to show toast notification</span></p>
-<p class="p1"><span class="s1">        function showToast(message) {</span></p>
-<p class="p1"><span class="s1">            toast.textContent = message;</span></p>
-<p class="p1"><span class="s1">            toast.classList.add('show');</span></p>
-<p class="p1"><span class="s1">           </span></p>
-<p class="p1"><span class="s1">            setTimeout(() =&gt; {</span></p>
-<p class="p1"><span class="s1">                toast.classList.remove('show');</span></p>
-<p class="p1"><span class="s1">            }, 3000);</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p1"><span class="s1">    &lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+                <h1><span>R</span>and<span>B</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-category="all">Home</a></li>
+                    <li><a href="#" data-category="phones">Phones</a></li>
+                    <li><a href="#" data-category="computers">Computers</a></li>
+                    <li><a href="#" data-category="tvs">TVs</a></li>
+                    <li><a href="#" data-category="consoles">Consoles</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <div class="cart-count">0</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Premium Electronics at Competitive Prices</h2>
+            <p>Discover the latest tech products in phones, computers, TVs, and gaming consoles. All prices in Chinese Yuan (CNY) with genuine customer reviews.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Category Navigation -->
+        <div class="categories" id="products">
+            <h2 class="section-title">Our Products</h2>
+            <div class="category-nav">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="phones">Phones</button>
+                <button class="category-btn" data-category="computers">Computers</button>
+                <button class="category-btn" data-category="tvs">TVs</button>
+                <button class="category-btn" data-category="consoles">Consoles</button>
+            </div>
+        </div>
+
+        <!-- Phones Category -->
+        <section id="phones" class="category-section active">
+            <h2 class="section-title">Smartphones</h2>
+            <div class="products-grid">
+                <!-- Product cards will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Computers Category -->
+        <section id="computers" class="category-section">
+            <h2 class="section-title">Computers & Laptops</h2>
+            <div class="products-grid">
+                <!-- Product cards will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- TVs Category -->
+        <section id="tvs" class="category-section">
+            <h2 class="section-title">Televisions</h2>
+            <div class="products-grid">
+                <!-- Product cards will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Consoles Category -->
+        <section id="consoles" class="category-section">
+            <h2 class="section-title">Gaming Consoles</h2>
+            <div class="products-grid">
+                <!-- Product cards will be generated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Shopping Cart</h2>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <!-- Cart items will be added here dynamically -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <h3>Total:</h3>
+                    <div class="total-price" id="totalPrice">¥0.00</div>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn btn-secondary" id="continueShopping">Continue Shopping</button>
+                    <button class="btn" id="checkoutBtn">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RandB Electronics</h3>
+                    <p>Your one-stop shop for all electronics needs. We offer the latest devices at competitive prices with reliable customer service. All prices in Chinese Yuan (CNY).</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <a href="#" data-category="phones">Smartphones</a>
+                    <a href="#" data-category="computers">Computers & Laptops</a>
+                    <a href="#" data-category="tvs">Televisions</a>
+                    <a href="#" data-category="consoles">Gaming Consoles</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Shanghai, China</p>
+                    <p><i class="fas fa-phone"></i> +86 (21) 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@randb-electronics.cn</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 RandB Electronics. All rights reserved. All prices in CNY (Chinese Yuan).</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product data with realistic CNY prices, descriptions, and customer reviews
+        const products = {
+            phones: [
+                { 
+                    id: 1, 
+                    name: "iPhone 15 Pro", 
+                    description: "6.7-inch Super Retina XDR display with ProMotion, A17 Pro chip, 48MP main camera with 5x optical zoom, Titanium design with Ceramic Shield front.", 
+                    price: 8999, 
+                    rating: 4.8, 
+                    image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Zhang Wei", comment: "Excellent camera quality and battery life lasts all day!"},
+                        {name: "Li Na", comment: "The titanium frame feels premium and the display is stunning."}
+                    ]
+                },
+                { 
+                    id: 2, 
+                    name: "Huawei P60 Pro", 
+                    description: "6.67-inch LTPO OLED display, Kirin 9000 processor with 5G, Leica quad-camera system with 100x digital zoom, 66W wired and 50W wireless charging.", 
+                    price: 7999, 
+                    rating: 4.7, 
+                    image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Wang Fang", comment: "Leica camera is incredible, especially in low light conditions."}
+                    ]
+                },
+                { 
+                    id: 3, 
+                    name: "Xiaomi 14 Pro", 
+                    description: "6.73-inch AMOLED LTPO display with 2K resolution, Snapdragon 8 Gen 3 processor, 200MP main camera, 120W HyperCharge and 50W wireless charging.", 
+                    price: 5999, 
+                    rating: 4.6, 
+                    image: "https://images.unsplash.com/photo-1598327105854-c8674faddf74?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 4, 
+                    name: "OnePlus 12", 
+                    description: "6.82-inch Fluid AMOLED with 120Hz refresh rate, Snapdragon 8 Gen 3, Hasselblad triple camera system, 100W SuperVOOC charging.", 
+                    price: 5299, 
+                    rating: 4.5, 
+                    image: "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Chen Hao", comment: "Super fast charging and clean OxygenOS experience."}
+                    ]
+                },
+                { 
+                    id: 5, 
+                    name: "Samsung Galaxy S24 Ultra", 
+                    description: "6.8-inch Dynamic AMOLED 2X with 1750 nits brightness, Snapdragon 8 Gen 3 for Galaxy, S Pen included, 200MP adaptive pixel sensor.", 
+                    price: 9599, 
+                    rating: 4.4, 
+                    image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Kim Soo", comment: "S Pen is perfect for note-taking and creative work."}
+                    ]
+                },
+                { 
+                    id: 6, 
+                    name: "OPPO Find X7", 
+                    description: "6.7-inch AMOLED with 120Hz, MediaTek Dimensity 9300, MariSilicon X imaging NPU, 80W SuperVOOC flash charge.", 
+                    price: 5499, 
+                    rating: 4.3, 
+                    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 26, 
+                    name: "Vivo X100 Pro", 
+                    description: "6.78-inch AMOLED display, MediaTek Dimensity 9300, ZEISS co-engineered camera system with 1-inch sensor, 100W fast charging.", 
+                    price: 5999, 
+                    rating: 4.5, 
+                    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Liu Ming", comment: "ZEISS camera produces professional-grade photos."}
+                    ]
+                }
+            ],
+            computers: [
+                { 
+                    id: 7, 
+                    name: "MacBook Pro 16-inch", 
+                    description: "Apple M3 Pro chip with 12-core CPU and 18-core GPU, 16.2-inch Liquid Retina XDR display, 36GB unified memory, 1TB SSD storage.", 
+                    price: 22499, 
+                    rating: 4.9, 
+                    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "David Chen", comment: "Performance is incredible for video editing and 3D rendering."}
+                    ]
+                },
+                { 
+                    id: 8, 
+                    name: "Lenovo Yoga 9i", 
+                    description: "14-inch 4K OLED touchscreen, Intel Core i7-1360P, 16GB LPDDR5 RAM, 1TB PCIe SSD, 360° hinge with included digital pen.", 
+                    price: 12999, 
+                    rating: 4.7, 
+                    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 9, 
+                    name: "Huawei MateBook X Pro", 
+                    description: "13.9-inch 3K FullView touch display, Intel Core i7-1260P, 16GB RAM, 1TB SSD, Ultra-slim metal body weighing just 1.26kg.", 
+                    price: 11999, 
+                    rating: 4.6, 
+                    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Sarah Wang", comment: "The screen-to-body ratio is amazing and it's incredibly light."}
+                    ]
+                },
+                { 
+                    id: 10, 
+                    name: "Xiaomi Book Pro 16", 
+                    description: "16-inch 4K OLED touchscreen, Intel Core i7-12700H, 16GB LPDDR5 RAM, 1TB PCIe 4.0 SSD, NVIDIA GeForce RTX 3050 Ti.", 
+                    price: 9999, 
+                    rating: 4.7, 
+                    image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 11, 
+                    name: "ASUS ROG Zephyrus G14", 
+                    description: "14-inch QHD 165Hz display, AMD Ryzen 9 7940HS, 16GB DDR5 RAM, 1TB SSD, NVIDIA GeForce RTX 4060, AniMe Matrix LED display on lid.", 
+                    price: 11599, 
+                    rating: 4.8, 
+                    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "GamerPro23", comment: "Perfect balance of performance and portability for gaming."}
+                    ]
+                },
+                { 
+                    id: 12, 
+                    name: "Dell XPS 15", 
+                    description: "15.6-inch 3.5K OLED display, Intel Core i7-13700H, 16GB DDR5 RAM, 1TB SSD, NVIDIA GeForce RTX 4050, CNC machined aluminum chassis.", 
+                    price: 14999, 
+                    rating: 4.5, 
+                    image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 27, 
+                    name: "MSI Creator Z16", 
+                    description: "16-inch 4K+ touchscreen, Intel Core i9-13900H, 32GB DDR5 RAM, 2TB SSD, NVIDIA GeForce RTX 4070, optimized for creative professionals.", 
+                    price: 18999, 
+                    rating: 4.7, 
+                    image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Designer_Liu", comment: "Perfect for graphic design and 3D modeling work."}
+                    ]
+                }
+            ],
+            tvs: [
+                { 
+                    id: 14, 
+                    name: "TCL 85\" QLED 4K TV", 
+                    description: "85-inch QLED 4K display with Quantum Dot technology, Dolby Vision IQ and Atmos, 144Hz VRR for gaming, Google TV with hands-free voice control.", 
+                    price: 15999, 
+                    rating: 4.8, 
+                    image: "https://images.unsplash.com/photo-1570831739435-6601aa3fa4fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Family Home", comment: "Picture quality is stunning and the size is perfect for our living room."}
+                    ]
+                },
+                { 
+                    id: 15, 
+                    name: "Hisense 75\" ULED TV", 
+                    description: "75-inch Mini-LED ULED 4K display with 2000 nits peak brightness, 144Hz refresh rate, Dolby Vision, IMAX Enhanced, and built-in subwoofer.", 
+                    price: 8999, 
+                    rating: 4.9, 
+                    image: "https://images.unsplash.com/photo-1461151304267-38535e780c79?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 16, 
+                    name: "Xiaomi TV Master 65\"", 
+                    description: "65-inch OLED 4K display with 120Hz refresh rate, Dolby Vision, Google TV, 30W sound system with 8 speaker units, ultra-thin 4.6mm design.", 
+                    price: 12999, 
+                    rating: 4.9, 
+                    image: "https://images.unsplash.com/photo-1509281373149-e957c6296406?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Movie Buff", comment: "OLED blacks are incredible and the sound quality surprised me."}
+                    ]
+                },
+                { 
+                    id: 17, 
+                    name: "Samsung 75\" Neo QLED", 
+                    description: "75-inch Neo QLED 4K with Quantum Matrix Technology, Object Tracking Sound+, Gaming Hub with cloud gaming, SolarCell remote powered by light.", 
+                    price: 16999, 
+                    rating: 4.4, 
+                    image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 18, 
+                    name: "LG 65\" OLED C3", 
+                    description: "65-inch OLED evo 4K with α9 Gen6 AI processor, Dolby Vision and Atmos, NVIDIA G-SYNC and AMD FreeSync, webOS smart platform.", 
+                    price: 14999, 
+                    rating: 4.3, 
+                    image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "Gamer TV", comment: "Perfect for PS5 gaming with virtually no input lag."}
+                    ]
+                },
+                { 
+                    id: 19, 
+                    name: "Sony 55\" Bravia XR", 
+                    description: "55-inch QD-OLED 4K with Cognitive Processor XR, Acoustic Surface Audio+, Netflix Adaptive Calibrated Mode, BRAVIA Cam for video calls.", 
+                    price: 18999, 
+                    rating: 4.2, 
+                    image: "https://images.unsplash.com/photo-1567690187548-f07b1d7bf5a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                }
+            ],
+            consoles: [
+                { 
+                    id: 20, 
+                    name: "PlayStation 5", 
+                    description: "Ultra-high speed SSD, Integrated I/O, Ray tracing, 4K gaming at 120fps, HDR technology, Tempest 3D AudioTech, Includes DualSense wireless controller.", 
+                    price: 3899, 
+                    rating: 4.9, 
+                    image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "GamerFan", comment: "Fast loading times and DualSense haptics are revolutionary!"},
+                        {name: "PlayStationFan", comment: "Exclusive games like Spider-Man 2 are worth the price alone."}
+                    ]
+                },
+                { 
+                    id: 21, 
+                    name: "Xbox Series X", 
+                    description: "12 Teraflops of processing power, 1TB custom SSD, 4K gaming at 120fps, Dolby Vision and Atmos, Quick Resume for multiple games, Game Pass ready.", 
+                    price: 3899, 
+                    rating: 4.8, 
+                    image: "https://images.unsplash.com/photo-1605901309584-6e5c6c7d1aa5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "XboxGamer", comment: "Game Pass is incredible value with hundreds of games."}
+                    ]
+                },
+                { 
+                    id: 22, 
+                    name: "Nintendo Switch OLED", 
+                    description: "7-inch OLED screen with vibrant colors, 64GB internal storage, Enhanced audio, Wide adjustable stand, Nintendo Switch dock with wired LAN port.", 
+                    price: 2699, 
+                    rating: 4.7, 
+                    image: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 23, 
+                    name: "Steam Deck", 
+                    description: "7-inch touchscreen, Custom AMD APU, 16GB LPDDR5 RAM, 512GB NVMe SSD, Controls with trackpads and gyro, SteamOS 3.0 with Proton compatibility.", 
+                    price: 4699, 
+                    rating: 4.6, 
+                    image: "https://images.unsplash.com/photo-1638548724005-2f3c937c4f6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "PC Gamer", comment: "Plays my entire Steam library on the go - amazing!"}
+                    ]
+                },
+                { 
+                    id: 24, 
+                    name: "PlayStation 5 Digital Edition", 
+                    description: "Same powerful hardware as PS5 without disc drive, 825GB SSD, All-digital gaming library, Supports PS4 digital games, Includes DualSense controller.", 
+                    price: 3099, 
+                    rating: 4.7, 
+                    image: "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: []
+                },
+                { 
+                    id: 25, 
+                    name: "Xbox Series S", 
+                    description: "Smallest Xbox ever, All-digital, 512GB SSD, 1440p gaming at 120fps, Quick Resume, Dolby Vision and Atmos, Game Pass ready, Carbon Black edition.", 
+                    price: 2399, 
+                    rating: 4.5, 
+                    image: "https://images.unsplash.com/photo-1621259182978-fbf83296f7d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    reviews: [
+                        {name: "BudgetGamer", comment: "Perfect for Game Pass and next-gen gaming at an affordable price."}
+                    ]
+                }
+            ]
+        };
+
+        // Shopping cart
+        let cart = [];
+        let cartCount = 0;
+
+        // DOM elements
+        const categorySections = document.querySelectorAll('.category-section');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const navLinks = document.querySelectorAll('nav a');
+        const cartCountElement = document.querySelector('.cart-count');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        const cartBody = document.getElementById('cartBody');
+        const totalPriceElement = document.getElementById('totalPrice');
+        const continueShoppingBtn = document.getElementById('continueShopping');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const toast = document.getElementById('toast');
+
+        // Initialize the shop
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load all products initially
+            loadAllProducts();
+            
+            // Set up category buttons
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active nav link
+                    navLinks.forEach(link => {
+                        if (link.getAttribute('data-category') === category) {
+                            link.classList.add('active');
+                        } else {
+                            link.classList.remove('active');
+                        }
+                    });
+                    
+                    // Show selected category
+                    if (category === 'all') {
+                        loadAllProducts();
+                    } else {
+                        showCategory(category);
+                    }
+                });
+            });
+            
+            // Set up nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active button
+                    categoryButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        if (btn.getAttribute('data-category') === category) {
+                            btn.classList.add('active');
+                        }
+                    });
+                    
+                    // Show selected category
+                    if (category === 'all') {
+                        loadAllProducts();
+                    } else {
+                        showCategory(category);
+                    }
+                    
+                    // Scroll to products
+                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Set up footer category links
+            document.querySelectorAll('.footer-column a[data-category]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    document.querySelector(`nav a[data-category="${category}"]`).classList.add('active');
+                    
+                    // Update active button
+                    categoryButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        if (btn.getAttribute('data-category') === category) {
+                            btn.classList.add('active');
+                        }
+                    });
+                    
+                    // Show selected category
+                    if (category === 'all') {
+                        loadAllProducts();
+                    } else {
+                        showCategory(category);
+                    }
+                    
+                    // Scroll to products
+                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Cart functionality
+            cartIcon.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartModal);
+            continueShoppingBtn.addEventListener('click', closeCartModal);
+            checkoutBtn.addEventListener('click', checkout);
+            
+            // Close cart when clicking outside
+            cartModal.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    closeCartModal();
+                }
+            });
+            
+            // Initialize cart
+            updateCartCount();
+        });
+
+        // Function to load all products
+        function loadAllProducts() {
+            // Hide all category sections except phones (default)
+            categorySections.forEach(section => {
+                if (section.id !== 'phones') {
+                    section.classList.remove('active');
+                }
+            });
+            
+            // Show all products in each category
+            for (const category in products) {
+                const section = document.getElementById(category);
+                const grid = section.querySelector('.products-grid');
+                grid.innerHTML = '';
+                
+                products[category].forEach(product => {
+                    grid.appendChild(createProductCard(product));
+                });
+            }
+        }
+
+        // Function to show a specific category
+        function showCategory(category) {
+            // Hide all category sections
+            categorySections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected category
+            const selectedSection = document.getElementById(category);
+            const grid = selectedSection.querySelector('.products-grid');
+            grid.innerHTML = '';
+            
+            // Add products to the grid
+            products[category].forEach(product => {
+                grid.appendChild(createProductCard(product));
+            });
+            
+            selectedSection.classList.add('active');
+        }
+
+        // Function to create a product card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            // Generate star rating HTML
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= Math.floor(product.rating)) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === Math.ceil(product.rating) && !Number.isInteger(product.rating)) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            // Generate reviews HTML
+            let reviewsHTML = '';
+            if (product.reviews && product.reviews.length > 0) {
+                reviewsHTML = '<div class="reviews">';
+                product.reviews.forEach(review => {
+                    reviewsHTML += `<div class="review"><span class="review-name">${review.name}:</span> ${review.comment}</div>`;
+                });
+                reviewsHTML += '</div>';
+            }
+            
+            card.innerHTML = `
+                <div class="product-img">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-price">¥${product.price.toLocaleString()}</div>
+                    <div class="product-footer">
+                        <div class="rating">${stars} <span>${product.rating}</span></div>
+                        <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
+                    </div>
+                    ${reviewsHTML}
+                </div>
+            `;
+            
+            // Add event listener to the add to cart button
+            const addToCartBtn = card.querySelector('.add-to-cart');
+            addToCartBtn.addEventListener('click', function() {
+                addToCart(product);
+            });
+            
+            return card;
+        }
+
+        // Function to add a product to the cart
+        function addToCart(product) {
+            // Check if product is already in cart
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            cartCount++;
+            updateCartCount();
+            updateCartModal();
+            
+            // Show toast notification
+            showToast(`${product.name} added to cart!`);
+            
+            // Show visual feedback on button
+            const button = document.querySelector(`.add-to-cart[data-id="${product.id}"]`);
+            const originalText = button.textContent;
+            button.textContent = 'Added!';
+            button.classList.add('added');
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('added');
+            }, 1500);
+        }
+
+        // Function to update cart count display
+        function updateCartCount() {
+            cartCountElement.textContent = cartCount;
+        }
+
+        // Function to open cart modal
+        function openCart() {
+            updateCartModal();
+            cartModal.classList.add('active');
+        }
+
+        // Function to close cart modal
+        function closeCartModal() {
+            cartModal.classList.remove('active');
+        }
+
+        // Function to update cart modal content
+        function updateCartModal() {
+            cartBody.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                totalPriceElement.textContent = '¥0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <div class="price">¥${item.price.toLocaleString()} × ${item.quantity}</div>
+                        </div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <div class="quantity-control">
+                            <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartBody.appendChild(cartItem);
+            });
+            
+            // Add event listeners to cart controls
+            document.querySelectorAll('.decrease').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    updateCartItemQuantity(id, -1);
+                });
+            });
+            
+            document.querySelectorAll('.increase').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    updateCartItemQuantity(id, 1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    removeCartItem(id);
+                });
+            });
+            
+            totalPriceElement.textContent = `¥${total.toLocaleString()}`;
+        }
+
+        // Function to update cart item quantity
+        function updateCartItemQuantity(id, change) {
+            const itemIndex = cart.findIndex(item => item.id === id);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                // Recalculate cart count
+                cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+                
+                updateCartCount();
+                updateCartModal();
+            }
+        }
+
+        // Function to remove item from cart
+        function removeCartItem(id) {
+            const itemIndex = cart.findIndex(item => item.id === id);
+            
+            if (itemIndex !== -1) {
+                cartCount -= cart[itemIndex].quantity;
+                cart.splice(itemIndex, 1);
+                
+                updateCartCount();
+                updateCartModal();
+                showToast('Item removed from cart');
+            }
+        }
+
+        // Function to handle checkout
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            showToast(`Order placed! Total: ¥${total.toLocaleString()}`);
+            
+            // Clear cart
+            cart = [];
+            cartCount = 0;
+            updateCartCount();
+            updateCartModal();
+            closeCartModal();
+        }
+
+        // Function to show toast notification
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
 </body>
 </html>
